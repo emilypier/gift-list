@@ -10,33 +10,130 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteRouteImport } from './routes/account/route'
+import { Route as FriendslistsRouteRouteImport } from './routes/friendslists/route'
+import { Route as MylistsRouteRouteImport } from './routes/mylists/route'
+import { Route as AccountIndexRouteImport } from './routes/account/index'
+import { Route as FriendslistsIndexRouteImport } from './routes/friendslists/index'
+import { Route as FriendslistsListIdRouteImport } from './routes/friendslists/$listId'
+import { Route as MylistsIndexRouteImport } from './routes/mylists/index'
+import { Route as MylistsListIdRouteImport } from './routes/mylists/$listId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRouteRoute = AccountRouteRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FriendslistsRouteRoute = FriendslistsRouteRouteImport.update({
+  id: '/friendslists',
+  path: '/friendslists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MylistsRouteRoute = MylistsRouteRouteImport.update({
+  id: '/mylists',
+  path: '/mylists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRouteRoute,
+} as any)
+const FriendslistsIndexRoute = FriendslistsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FriendslistsRouteRoute,
+} as any)
+const FriendslistsListIdRoute = FriendslistsListIdRouteImport.update({
+  id: '/$listId',
+  path: '/$listId',
+  getParentRoute: () => FriendslistsRouteRoute,
+} as any)
+const MylistsIndexRoute = MylistsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MylistsRouteRoute,
+} as any)
+const MylistsListIdRoute = MylistsListIdRouteImport.update({
+  id: '/$listId',
+  path: '/$listId',
+  getParentRoute: () => MylistsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteRouteWithChildren
+  '/friendslists': typeof FriendslistsRouteRouteWithChildren
+  '/mylists': typeof MylistsRouteRouteWithChildren
+  '/friendslists/$listId': typeof FriendslistsListIdRoute
+  '/mylists/$listId': typeof MylistsListIdRoute
+  '/account/': typeof AccountIndexRoute
+  '/friendslists/': typeof FriendslistsIndexRoute
+  '/mylists/': typeof MylistsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/friendslists/$listId': typeof FriendslistsListIdRoute
+  '/mylists/$listId': typeof MylistsListIdRoute
+  '/account': typeof AccountIndexRoute
+  '/friendslists': typeof FriendslistsIndexRoute
+  '/mylists': typeof MylistsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteRouteWithChildren
+  '/friendslists': typeof FriendslistsRouteRouteWithChildren
+  '/mylists': typeof MylistsRouteRouteWithChildren
+  '/friendslists/$listId': typeof FriendslistsListIdRoute
+  '/mylists/$listId': typeof MylistsListIdRoute
+  '/account/': typeof AccountIndexRoute
+  '/friendslists/': typeof FriendslistsIndexRoute
+  '/mylists/': typeof MylistsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/friendslists'
+    | '/mylists'
+    | '/friendslists/$listId'
+    | '/mylists/$listId'
+    | '/account/'
+    | '/friendslists/'
+    | '/mylists/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/friendslists/$listId'
+    | '/mylists/$listId'
+    | '/account'
+    | '/friendslists'
+    | '/mylists'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/friendslists'
+    | '/mylists'
+    | '/friendslists/$listId'
+    | '/mylists/$listId'
+    | '/account/'
+    | '/friendslists/'
+    | '/mylists/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRouteRoute: typeof AccountRouteRouteWithChildren
+  FriendslistsRouteRoute: typeof FriendslistsRouteRouteWithChildren
+  MylistsRouteRoute: typeof MylistsRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +145,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/friendslists': {
+      id: '/friendslists'
+      path: '/friendslists'
+      fullPath: '/friendslists'
+      preLoaderRoute: typeof FriendslistsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mylists': {
+      id: '/mylists'
+      path: '/mylists'
+      fullPath: '/mylists'
+      preLoaderRoute: typeof MylistsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRouteRoute
+    }
+    '/friendslists/': {
+      id: '/friendslists/'
+      path: '/'
+      fullPath: '/friendslists/'
+      preLoaderRoute: typeof FriendslistsIndexRouteImport
+      parentRoute: typeof FriendslistsRouteRoute
+    }
+    '/friendslists/$listId': {
+      id: '/friendslists/$listId'
+      path: '/$listId'
+      fullPath: '/friendslists/$listId'
+      preLoaderRoute: typeof FriendslistsListIdRouteImport
+      parentRoute: typeof FriendslistsRouteRoute
+    }
+    '/mylists/': {
+      id: '/mylists/'
+      path: '/'
+      fullPath: '/mylists/'
+      preLoaderRoute: typeof MylistsIndexRouteImport
+      parentRoute: typeof MylistsRouteRoute
+    }
+    '/mylists/$listId': {
+      id: '/mylists/$listId'
+      path: '/$listId'
+      fullPath: '/mylists/$listId'
+      preLoaderRoute: typeof MylistsListIdRouteImport
+      parentRoute: typeof MylistsRouteRoute
+    }
   }
 }
 
+interface AccountRouteRouteChildren {
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteRouteChildren: AccountRouteRouteChildren = {
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteRouteWithChildren = AccountRouteRoute._addFileChildren(
+  AccountRouteRouteChildren,
+)
+
+interface FriendslistsRouteRouteChildren {
+  FriendslistsListIdRoute: typeof FriendslistsListIdRoute
+  FriendslistsIndexRoute: typeof FriendslistsIndexRoute
+}
+
+const FriendslistsRouteRouteChildren: FriendslistsRouteRouteChildren = {
+  FriendslistsListIdRoute: FriendslistsListIdRoute,
+  FriendslistsIndexRoute: FriendslistsIndexRoute,
+}
+
+const FriendslistsRouteRouteWithChildren =
+  FriendslistsRouteRoute._addFileChildren(FriendslistsRouteRouteChildren)
+
+interface MylistsRouteRouteChildren {
+  MylistsListIdRoute: typeof MylistsListIdRoute
+  MylistsIndexRoute: typeof MylistsIndexRoute
+}
+
+const MylistsRouteRouteChildren: MylistsRouteRouteChildren = {
+  MylistsListIdRoute: MylistsListIdRoute,
+  MylistsIndexRoute: MylistsIndexRoute,
+}
+
+const MylistsRouteRouteWithChildren = MylistsRouteRoute._addFileChildren(
+  MylistsRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRouteRoute: AccountRouteRouteWithChildren,
+  FriendslistsRouteRoute: FriendslistsRouteRouteWithChildren,
+  MylistsRouteRoute: MylistsRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

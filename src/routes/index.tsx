@@ -1,14 +1,34 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { supabase } from '../supabaseClient'
+import Auth from '../Auth'
+import { Button, Box, Typography } from '@mui/material'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  component: Home,
+})
 
 function Home() {
+  const [session, setSession] = useState<Session | null>(null)
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, s) =>
+      setSession(s),
+    )
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  if (!session) return <Auth />
+
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
-    </div>
+    <Box sx={{ border: '1px solid red' }}>
+      <Typography>Signed in as {session.user.email}</Typography>
+      <Button onClick={() => void supabase.auth.signOut()}>Sign out</Button>
+
+      <Button onClick={() => void window.location.assign('/mylists/')}>
+        Go to Lists
+      </Button>
+    </Box>
   )
 }
